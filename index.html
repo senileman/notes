@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shared Text</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<div id="content">Loading...</div>
+
+<script>
+fetch("note.txt")
+  .then(response => response.text())
+  .then(text => {
+    document.getElementById("content").innerText = text;
+  });
+</script>
+
+</body>
+</html>
